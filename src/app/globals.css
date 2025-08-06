@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 158 16% 87%; /* #D8E2DC */
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 221 44% 41%; /* #3B5998 */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 158 20% 92%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 158 20% 92%;
+    --muted-foreground: 222 47% 25%;
+    --accent: 120 100% 80%; /* #98FF98 */
+    --accent-foreground: 221 44% 20%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 158 10% 78%;
+    --input: 158 10% 78%;
+    --ring: 221 44% 41%;
+    --chart-1: 221 44% 41%; /* primary */
+    --chart-2: 120 70% 60%; /* lighter green */
+    --chart-3: 0 84.2% 60.2%; /* destructive */
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 0 0% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 221 44% 51%; /* Lighter blue for dark mode */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 222 47% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 222 47% 18%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 120 100% 80%;
+    --accent-foreground: 221 44% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 47% 22%;
+    --input: 222 47% 22%;
+    --ring: 221 44% 51%;
+    --chart-1: 221 44% 51%;
+    --chart-2: 120 70% 70%;
+    --chart-3: 0 72% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.perspective {
+  perspective: 1000px;
+}
+
+.card-flipper {
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  -webkit-backface-visibility: hidden; /* Safari */
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
